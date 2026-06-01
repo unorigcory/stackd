@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StackD — Coming Soon</title>
+<meta name="description" content="StackD — the project-based contractor marketplace for energy & industrial. Launching soon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg0: #0A0A0A;
+    --bg1: #111111;
+    --bg2: #181818;
+    --bg3: #1F1F1F;
+    --border: #262626;
+    --border-hi: #333333;
+    --text0: #FAFAFA;
+    --text1: #C7C7C7;
+    --text2: #8A8A8A;
+    --text3: #5C5C5C;
+    --orange: #E8490F;
+    --orange-hi: #FF6A2D;
+    --orange-bg: rgba(232,73,15,0.10);
+    --display: 'Barlow Condensed', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg0);
+    color: var(--text0);
+    font-family: var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* faint atmospheric glow, top-right — lifted from the Direction A hero */
+  .glow {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(820px 540px at 86% 26%, rgba(232,73,15,0.12), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* hairline grid texture */
+  .grid-lines {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+    background-size: 64px 64px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ---------- top bar ---------- */
+  header {
+    position: relative;
+    z-index: 2;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    padding: 0 clamp(20px, 5vw, 64px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo { display: flex; align-items: center; gap: 9px; }
+  .logo .mark {
+    width: 30px; height: 30px;
+    background: var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--display); font-weight: 800; font-size: 17px; color: #fff;
+  }
+  .logo .word {
+    font-family: var(--display); font-weight: 800; font-size: 22px;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--text0);
+  }
+  .logo .word .d { color: var(--orange); }
+
+  header .status {
+    margin-left: auto;
+    display: flex; align-items: center; gap: 9px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--text2);
+  }
+  .pulse {
+    width: 7px; height: 7px; background: var(--orange); border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(232,73,15,0.6);
+    animation: pulse 2.4s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(232,73,15,0.55); }
+    70% { box-shadow: 0 0 0 9px rgba(232,73,15,0); }
+    100% { box-shadow: 0 0 0 0 rgba(232,73,15,0); }
+  }
+
+  /* ---------- main ---------- */
+  main {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: clamp(48px, 9vh, 120px) clamp(20px, 5vw, 64px);
+  }
+
+  .inner { max-width: 980px; width: 100%; }
+
+  .eyebrow {
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--mono); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--orange);
+    margin-bottom: 26px;
+  }
+  .eyebrow .rule { width: 30px; height: 1.5px; background: var(--orange); }
+
+  h1 {
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(56px, 11vw, 132px); line-height: 0.88;
+    text-transform: uppercase; letter-spacing: -0.015em;
+    margin: 0 0 30px;
+  }
+  h1 .accent { color: var(--orange); }
+
+  .lede {
+    font-size: clamp(15px, 2vw, 18px); line-height: 1.65; color: var(--text1);
+    max-width: 600px; margin: 0 0 40px;
+  }
+  .lede strong { color: var(--text0); font-weight: 600; }
+
+  /* signature clipped notify form */
+  .notify {
+    display: flex; flex-wrap: wrap; gap: 0; align-items: stretch;
+    max-width: 520px; margin-bottom: 18px;
+  }
+  .notify input {
+    flex: 1; min-width: 220px;
+    background: var(--bg1); border: 1px solid var(--border-hi); border-right: none;
+    color: var(--text0); font-family: var(--body); font-size: 14px;
+    padding: 0 16px; height: 52px; outline: none;
+  }
+  .notify input::placeholder { color: var(--text3); }
+  .notify input:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px var(--orange-bg);
+    position: relative; z-index: 1;
+  }
+  .notify button {
+    background: var(--orange); color: #fff; border: none; cursor: pointer;
+    font-family: var(--display); font-weight: 800; font-size: 13px;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    padding: 0 30px 0 24px; height: 52px;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);
+    transition: background 0.15s ease;
+    white-space: nowrap;
+  }
+  .notify button:hover { background: var(--orange-hi); }
+  .notify-note {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text3); margin: 0;
+    transition: color 0.2s ease;
+  }
+  .notify-note.ok { color: #4ADE80; }
+
+  /* stat / meta row */
+  .meta {
+    border-top: 1px solid var(--border);
+    margin-top: 56px; padding-top: 32px;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 28px; max-width: 760px;
+  }
+  .meta .item .n {
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(28px, 4vw, 40px); line-height: 1; color: var(--text0);
+  }
+  .meta .item .l {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--text2); margin-top: 9px; line-height: 1.5;
+  }
+
+  /* ---------- footer ---------- */
+  footer {
+    position: relative; z-index: 2;
+    border-top: 1px solid var(--border);
+    padding: 22px clamp(20px, 5vw, 64px);
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text3);
+  }
+  footer .sep { color: var(--border-hi); }
+  footer a { color: var(--text2); text-decoration: none; transition: color 0.15s ease; }
+  footer a:hover { color: var(--orange); }
+  footer .right { margin-left: auto; display: flex; gap: 18px; align-items: center; }
+
+  @media (max-width: 560px) {
+    .meta { grid-template-columns: 1fr 1fr; gap: 22px; }
+    .notify input { border-right: 1px solid var(--border-hi); }
+    .notify button { margin-top: 12px; flex: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="grid-lines"></div>
+
+<header>
+  <div class="logo">
+    <div class="mark">S</div>
+    <div class="word">Stack<span class="d">D</span></div>
+  </div>
+  <div class="status">
+    <span class="pulse"></span>
+    System online · launching 2026
+  </div>
+</header>
+
+<main>
+  <div class="inner">
+    <div class="eyebrow">
+      <span class="rule"></span>
+      Contractor marketplace · Energy &amp; industrial
+    </div>
+
+    <h1>
+      Something<br>
+      <span class="accent">is being built.</span>
+    </h1>
+
+    <p class="lede">
+      StackD is the project-based marketplace where operators post scopes, review verified bids, and release
+      milestone payments — while contractor firms find work and get paid the moment a milestone clears.
+      <strong>We're putting the finishing touches on it.</strong>
+    </p>
+
+    <form class="notify" id="notify-form" novalidate>
+      <input type="email" id="notify-email" placeholder="you@company.com" aria-label="Email address" required>
+      <button type="submit">Notify me →</button>
+    </form>
+    <p class="notify-note" id="notify-note">Get an email the day we go live. No spam.</p>
+
+    <div class="meta">
+      <div class="item">
+        <div class="n">Q3 '26</div>
+        <div class="l">Target launch</div>
+      </div>
+      <div class="item">
+        <div class="n">100%</div>
+        <div class="l">Project-based · zero timesheets</div>
+      </div>
+      <div class="item">
+        <div class="n">6 / 6</div>
+        <div class="l">DOL Factor checklist</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 StackD</span>
+  <span class="sep">·</span>
+  <span>Energy &amp; industrial contractor marketplace</span>
+  <div class="right">
+    <a href="/cdn-cgi/l/email-protection#c8a0ada4a4a788bbbca9aba3ace6aba7a5"><span class="__cf_email__" data-cfemail="523a373e3e3d122126333139367c313d3f">[email&#160;protected]</span></a>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  (function () {
+    var form = document.getElementById('notify-form');
+    var email = document.getElementById('notify-email');
+    var note = document.getElementById('notify-note');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = (email.value || '').trim();
+      var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      if (!valid) {
+        note.textContent = 'Enter a valid email address.';
+        note.classList.remove('ok');
+        email.focus();
+        return;
+      }
+      note.textContent = 'You\u2019re on the list — we\u2019ll be in touch. \u2713';
+      note.classList.add('ok');
+      email.value = '';
+      email.setAttribute('disabled', 'true');
+    });
+  })();
+</script>
+</body>
+</html>
